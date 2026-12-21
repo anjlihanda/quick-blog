@@ -2,6 +2,7 @@ import fs from "fs";
 import imagekit from "../config/imageKit.js";
 import Blog from "../models/Blog.js";
 import Comment from "../models/comments.js";
+import main from "../config/gemini.js";
 export const addBlog = async (req, res) => {
   try {
     const { title, subtitle, description, category, isPublished } = JSON.parse(req.body.blog);
@@ -125,3 +126,13 @@ export const getBlogComments = async (req, res) => {
     res.status(500).json({ message: "Internal server error" });
   }
 };
+
+export const generateContent =  async(req,res) => {
+  try {
+    const {prompt} = req.body
+    const content = await main(prompt + 'Generate a blog content for this topic in simple text format')
+    res.json({success : true , content})
+  } catch (error) {
+    res.json({success : false, message : error.message})
+  }
+}
