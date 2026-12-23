@@ -8,23 +8,29 @@ import blogRouter from './routes/blogRoutes.js'
 
 const app = express()
 
-// Connect to MongoDB
-await connectDB()
+// CORS
+app.use(cors({
+    origin: [
+        'https://quick-blog-tk5h-a3tprc4kq-foodie-ad5b.vercel.app',
+        'https://quick-blog-tau-roan.vercel.app'
+    ],
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}))
 
-// Middleware
-app.use(cors())
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
+
+// Connect to MongoDB
+await connectDB()
 
 // Home Route
 app.get('/', (req, res) => {
     res.send('Hello from the backend!')
 })
 
-// Admin Routes (Login)
+// Routes
 app.use('/api/admin', adminRouter)
-
-// Blog Routes
 app.use('/api/blogs', blogRouter)
 
 // Server
