@@ -1,4 +1,3 @@
-
 import express from 'express'
 import 'dotenv/config.js'
 import cors from 'cors'
@@ -7,25 +6,22 @@ import adminRouter from './routes/adminRoutes.js'
 import blogRouter from './routes/blogRoutes.js'
 
 const app = express()
-
-// Middleware
-app.use(cors())
-app.use(express.json())
-app.use(express.urlencoded({ extended: true }))
-
-// Connect to MongoDB
+// connect to MongoDB
 await connectDB()
 
-// Home Route
+// middleware
+app.use(cors()) 
+app.use(express.json())
+
 app.get('/', (req, res) => {
     res.send('Hello from the backend!')
 })
 
-// Admin Routes
 app.use('/api/admin', adminRouter)
-
-// Blog Routes
 app.use('/api/blogs', blogRouter)
 
-// Export app for Vercel
-export default app
+const PORT = process.env.PORT || 3000
+
+app.listen(PORT, () => {
+    console.log(`Server is running on port http://localhost:${PORT}`)
+})
